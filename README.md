@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="skills" src="https://img.shields.io/badge/skills-1%20of%203%20released-FF5A1F?style=flat-square&labelColor=0B0B0A">
+  <img alt="skills" src="https://img.shields.io/badge/skills-2%20of%203%20released-FF5A1F?style=flat-square&labelColor=0B0B0A">
   <img alt="Agent Skills format" src="https://img.shields.io/badge/format-Agent%20Skills-F2EFE7?style=flat-square&labelColor=0B0B0A">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-F2EFE7?style=flat-square&labelColor=0B0B0A">
   <a href="https://shlokbam.in"><img alt="shlokbam.in" src="https://img.shields.io/badge/by-shlokbam.in-F2EFE7?style=flat-square&labelColor=0B0B0A"></a>
@@ -28,8 +28,8 @@ Built for people who build fast with AI tools and want to ship something they ca
 | # | Skill | Stage | What it does | Status |
 | --- | --- | --- | --- | --- |
 | 01 | [**Vibe Code Auditor**](./skills/vibe-code-auditor) | Before shipping | Audits AI-written code across eight areas: security, fake packages, logic and flow, completeness, AI-call safety, dependencies, README and docs, code quality. Gives a verdict and a score, then offers safe fixes one at a time. | ✅ v1.0.0 |
-| 02 | **Ship It** | Going live | Detects your stack, compares hosting platforms with current prices, writes the config files and gives a step-by-step deploy guide. | ⏳ Next |
-| 03 | **Website Auditor** | After launch | Audits the live site from the outside: speed and Core Web Vitals, SEO, accessibility, broken pages, and the story a first-time visitor reads. | ⏳ Next |
+| 02 | [**Ship It**](./skills/ship-it) | Going live | Detects your stack and what would break on a host, compares 3–4 hosts with live prices (USD and INR), recommends one setup with its region, and gives a step-by-step guide plus the config files. | ✅ v1.0.0 |
+| 03 | **Website Auditor** | After launch | Audits the live site from the outside: speed and Core Web Vitals, SEO, accessibility, broken pages, and the story a first-time visitor reads. | 🔨 Next |
 
 Each skill lives in its own folder under [`skills/`](./skills), with a ready-to-upload ZIP in [`dist/`](./dist).
 

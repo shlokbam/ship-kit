@@ -5,5 +5,5 @@ One folder per skill. Each folder holds the skill itself (`SKILL.md` and its fil
 | Folder | Skill | Status |
 | --- | --- | --- |
 | [`vibe-code-auditor/`](./vibe-code-auditor) | Vibe Code Auditor | ✅ v1.0.0 |
-| `ship-it/` | Ship It | ⏳ Next |
+| [`ship-it/`](./ship-it) | Ship It | ✅ v1.0.0 |
 | `website-auditor/` | Website Auditor | ⏳ Next |

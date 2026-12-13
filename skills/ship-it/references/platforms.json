@@ -1,0 +1,112 @@
+{
+  "_about": "What each host can run and how it behaves. Slow-changing facts only; prices and free-tier amounts are looked up live every run (prices.json). Fields marked in verify_live must be re-checked on the source page before they decide a recommendation.",
+  "_checked": "2026-12-13",
+  "compute": {
+    "vercel": {
+      "name": "Vercel", "kinds": ["static", "ssr", "node-api", "python-api"], "best_for": ["Next.js", "static", "SSR"],
+      "model": "serverless", "websockets": false, "persistent_disk": "none", "max_request_s": 300, "sleeps_free": false,
+      "bundle_limit_mb": {"node": 250, "python": 500}, "python_functions": true, "background_jobs": "Vercel Cron (limited on Hobby)",
+      "free_plan": "Hobby", "free_commercial_use": false, "regions_near": {"india": "bom1 (Mumbai)"},
+      "config": "vercel.json", "source": "https://vercel.com/docs/functions/limitations",
+      "verify_live": ["max_request_s", "Hobby limits", "Pro price"]
+    },
+    "netlify": {
+      "name": "Netlify", "kinds": ["static", "ssr", "node-api"], "best_for": ["static", "Astro", "SvelteKit"],
+      "model": "serverless", "websockets": false, "persistent_disk": "none", "max_request_s": 30, "sleeps_free": false,
+      "python_functions": false, "background_jobs": "Scheduled functions", "free_plan": "Free (300 credits/month, hard limit)",
+      "free_commercial_use": true, "regions_near": {"india": "functions run in us-east-1 unless changed"},
+      "config": "netlify.toml", "source": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
+      "verify_live": ["credits per plan", "function time limit"]
+    },
+    "cloudflare": {
+      "name": "Cloudflare Pages / Workers", "kinds": ["static", "ssr"], "best_for": ["static", "edge SSR"],
+      "model": "edge", "websockets": "Durable Objects only", "persistent_disk": "none", "max_request_s": 30, "sleeps_free": false,
+      "python_functions": false, "free_plan": "Free", "free_commercial_use": true, "regions_near": {"india": "global edge (Mumbai PoP)"},
+      "config": "wrangler.toml", "source": "https://developers.cloudflare.com/pages/platform/limits/",
+      "verify_live": ["Pages build limits", "Workers CPU limits"]
+    },
+    "github_pages": {
+      "name": "GitHub Pages", "kinds": ["static"], "best_for": ["simple static sites"], "model": "static", "websockets": false,
+      "persistent_disk": "none", "max_request_s": 0, "sleeps_free": false, "free_plan": "Free (public repos)", "free_commercial_use": false,
+      "regions_near": {"india": "global CDN"}, "config": ".github/workflows/pages.yml", "source": "https://docs.github.com/pages",
+      "verify_live": [], "notes": "No server code. Client-side routing needs a 404.html copy of index.html."
+    },
+    "render": {
+      "name": "Render", "kinds": ["static", "ssr", "node-api", "python-api", "python-web", "python-ui", "worker", "cron", "docker"],
+      "best_for": ["Python APIs", "Node APIs", "full-stack"], "model": "server", "websockets": true,
+      "persistent_disk": "paid instances only", "max_request_s": 100000, "sleeps_free": "after 15 min without traffic, ~1 min to wake",
+      "free_plan": "Free web services (750 h/month), free static sites", "free_commercial_use": true, "free_ram_mb": 512,
+      "ephemeral_fs": true, "workers_cron_free": false, "regions_near": {"india": "Singapore"},
+      "config": "render.yaml", "source": "https://render.com/docs/free",
+      "verify_live": ["Starter price", "free hours", "Postgres free expiry"]
+    },
+    "railway": {
+      "name": "Railway", "kinds": ["ssr", "node-api", "python-api", "python-web", "python-ui", "worker", "cron", "docker"],
+      "best_for": ["full-stack with a database", "workers"], "model": "server", "websockets": true, "persistent_disk": "volumes",
+      "max_request_s": 900, "sleeps_free": "Free plan services sleep when idle", "free_plan": "Free ($1 of usage/month)",
+      "free_commercial_use": true, "ephemeral_fs": true, "regions_near": {"india": "Singapore (Hobby and up)"},
+      "config": "railway.json", "source": "https://docs.railway.com/pricing/plans",
+      "verify_live": ["Hobby price and included usage", "Free plan credit", "resource rates"]
+    },
+    "fly": {
+      "name": "Fly.io", "kinds": ["ssr", "node-api", "python-api", "python-web", "python-ui", "worker", "docker"],
+      "best_for": ["containers close to users", "websockets"], "model": "server", "websockets": true, "persistent_disk": "volumes",
+      "max_request_s": 100000, "sleeps_free": "machines can auto-stop when idle (configurable)", "free_plan": "Free plan ($5 of usage/month, since Nov 2026)",
+      "free_commercial_use": true, "ephemeral_fs": true, "needs_dockerfile": true, "regions_near": {"india": "bom (Mumbai)"},
+      "config": "fly.toml", "source": "https://fly.io/pricing",
+      "verify_live": ["Free plan allowance", "machine prices", "Mumbai region availability"]
+    },
+    "cloudrun": {
+      "name": "Google Cloud Run", "kinds": ["ssr", "node-api", "python-api", "python-web", "python-ui", "docker"],
+      "best_for": ["pay-per-request APIs", "spiky traffic"], "model": "container-serverless", "websockets": true,
+      "persistent_disk": "none (mount Cloud Storage)", "max_request_s": 3600, "sleeps_free": "scales to zero: a few seconds cold start",
+      "free_plan": "Free tier (2M requests/month, compute quota); needs a billing account", "free_commercial_use": true,
+      "ephemeral_fs": true, "needs_dockerfile": "or buildpacks", "regions_near": {"india": "asia-south1 (Mumbai)"},
+      "config": "Dockerfile", "source": "https://cloud.google.com/run/pricing",
+      "verify_live": ["free tier quotas", "unit prices"]
+    },
+    "streamlit_cloud": {
+      "name": "Streamlit Community Cloud", "kinds": ["python-ui"], "frameworks": ["Streamlit"], "best_for": ["Streamlit demos"],
+      "model": "server", "websockets": true, "persistent_disk": "none", "sleeps_free": "apps sleep after a period without visitors",
+      "free_plan": "Free", "free_commercial_use": false, "ephemeral_fs": true, "regions_near": {"india": "US-hosted"},
+      "config": "requirements.txt + .streamlit/secrets.toml", "source": "https://docs.streamlit.io/deploy/streamlit-community-cloud/status",
+      "verify_live": ["sleep rule", "resource limits"]
+    },
+    "hf_spaces": {
+      "name": "Hugging Face Spaces", "kinds": ["python-ui", "docker"], "frameworks": ["Gradio", "Streamlit", "Docker"],
+      "best_for": ["Gradio / ML demos"], "model": "server", "websockets": true, "persistent_disk": "paid add-on",
+      "sleeps_free": "free CPU Spaces sleep when unused", "free_plan": "Free CPU basic", "free_commercial_use": true,
+      "ephemeral_fs": true, "regions_near": {"india": "not selectable"}, "config": "README.md front matter",
+      "source": "https://huggingface.co/docs/hub/spaces-overview", "verify_live": ["free hardware", "sleep time"]
+    },
+    "github_actions": {
+      "name": "GitHub Actions (scheduled)", "kinds": ["cron"], "best_for": ["scheduled scripts"], "model": "job",
+      "free_plan": "Free for public repos; a monthly minutes quota for private ones", "free_commercial_use": true,
+      "regions_near": {"india": "not selectable"}, "config": ".github/workflows/*.yml", "source": "https://docs.github.com/actions",
+      "notes": "Schedules can start late at busy times; not for jobs that must run on the minute.", "verify_live": ["private repo minutes"]
+    }
+  },
+  "databases": {
+    "neon": {"name": "Neon", "engine": "postgres", "free_plan": "Free (per-project storage and compute hours)", "pauses": "scales to zero after 5 min (sub-second wake)",
+             "regions_near": {"india": "Singapore (AWS ap-southeast-1)"}, "source": "https://neon.com/docs/introduction/plans", "verify_live": ["free limits", "Launch rates"]},
+    "supabase": {"name": "Supabase", "engine": "postgres", "extras": ["auth", "storage", "realtime"], "free_plan": "Free (2 projects)",
+                 "pauses": "free projects pause after 1 week without activity", "regions_near": {"india": "Mumbai (ap-south-1)"},
+                 "source": "https://supabase.com/pricing", "verify_live": ["free limits", "Pro price"]},
+    "render_postgres": {"name": "Render Postgres", "engine": "postgres", "free_plan": "Free (expires after 30 days)", "pauses": "no",
+                        "regions_near": {"india": "Singapore"}, "source": "https://render.com/docs/free", "verify_live": ["free expiry", "paid price"]},
+    "mongodb_atlas": {"name": "MongoDB Atlas", "engine": "mongodb", "free_plan": "Free M0 cluster", "pauses": "no",
+                      "regions_near": {"india": "Mumbai"}, "source": "https://www.mongodb.com/pricing", "verify_live": ["M0 limits"]},
+    "upstash_redis": {"name": "Upstash Redis", "engine": "redis", "free_plan": "Free tier", "pauses": "no",
+                      "regions_near": {"india": "Mumbai"}, "source": "https://upstash.com/pricing/redis", "verify_live": ["free limits"]},
+    "aiven_mysql": {"name": "Aiven for MySQL", "engine": "mysql", "free_plan": "Free plan", "pauses": "free services power off when unused",
+                    "regions_near": {"india": "Mumbai"}, "source": "https://aiven.io/pricing", "verify_live": ["free plan terms"]},
+    "railway_db": {"name": "Railway database", "engine": "postgres|mysql|mongodb|redis", "free_plan": "uses plan credit", "pauses": "no on Hobby",
+                   "regions_near": {"india": "Singapore"}, "source": "https://docs.railway.com/pricing/plans", "verify_live": ["usage rates"]}
+  },
+  "storage": {
+    "cloudflare_r2": {"name": "Cloudflare R2", "free_plan": "Free tier storage, no egress fees", "source": "https://developers.cloudflare.com/r2/pricing/"},
+    "supabase_storage": {"name": "Supabase Storage", "free_plan": "Included in Free plan", "source": "https://supabase.com/pricing"},
+    "s3": {"name": "AWS S3", "free_plan": "12-month free tier", "source": "https://aws.amazon.com/s3/pricing/"}
+  },
+  "outgrow": "When traffic or team needs outgrow these: AWS (App Runner / ECS + RDS), or the same platforms' higher plans."
+}

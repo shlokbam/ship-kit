@@ -1,0 +1,25 @@
+{
+ "checked": "2026-12-13",
+ "note": "Test fixture: looked up 13 Dec 2026 from the official pages. Real runs look prices up again on the day.",
+ "usd_inr": {"rate": 92.38, "source": "https://www.xe.com/currencyconverter/convert/?From=USD&To=INR"},
+ "platforms": {
+  "vercel": {"source": "https://vercel.com/pricing", "plans": [{"name": "Hobby", "usd": 0, "always_on": true, "commercial": false}, {"name": "Pro", "usd": 20, "always_on": true, "per": "member"}]},
+  "netlify": {"source": "https://www.netlify.com/pricing/", "plans": [{"name": "Free (300 credits)", "usd": 0, "always_on": true}, {"name": "Personal", "usd": 9, "always_on": true}]},
+  "cloudflare": {"source": "https://www.cloudflare.com/plans/developer-platform/", "plans": [{"name": "Free", "usd": 0, "always_on": true}, {"name": "Workers Paid", "usd": 5, "always_on": true}]},
+  "github_pages": {"source": "https://docs.github.com/pages", "plans": [{"name": "Free", "usd": 0, "always_on": true, "commercial": false}]},
+  "render": {"source": "https://render.com/pricing", "plans": [{"name": "Free", "usd": 0, "always_on": false}, {"name": "Starter", "usd": 7, "always_on": true, "ram_mb": 512}, {"name": "Standard", "usd": 25, "always_on": true, "ram_mb": 2048}]},
+  "railway": {"source": "https://docs.railway.com/pricing/plans", "plans": [{"name": "Free ($1 credit)", "usd": 0, "always_on": false}, {"name": "Hobby ($5 usage included)", "usd": 5, "always_on": true}]},
+  "fly": {"source": "https://fly.io/pricing", "plans": [{"name": "Free plan ($5 usage)", "usd": 0, "always_on": true}, {"name": "shared-cpu-1x 1GB", "usd": 5.7, "always_on": true}]},
+  "cloudrun": {"source": "https://cloud.google.com/run/pricing", "usage": {"free_requests_m": 2, "free_vcpu_s": 180000, "free_gib_s": 360000, "usd_per_vcpu_s": 0.000024, "usd_per_gib_s": 0.0000025, "usd_per_m_req": 0.40}},
+  "streamlit_cloud": {"source": "https://streamlit.io/cloud", "plans": [{"name": "Free", "usd": 0, "always_on": false, "commercial": false}]},
+  "hf_spaces": {"source": "https://huggingface.co/pricing", "plans": [{"name": "Free CPU basic", "usd": 0, "always_on": false}]},
+  "github_actions": {"source": "https://docs.github.com/billing/managing-billing-for-your-products/managing-billing-for-github-actions", "plans": [{"name": "Free", "usd": 0, "always_on": true}]},
+  "neon": {"source": "https://neon.com/pricing", "plans": [{"name": "Free", "usd": 0}, {"name": "Launch (small app, usage-based)", "usd": 5}]},
+  "supabase": {"source": "https://supabase.com/pricing", "plans": [{"name": "Free", "usd": 0}, {"name": "Pro", "usd": 25}]},
+  "render_postgres": {"source": "https://render.com/pricing", "plans": [{"name": "Free (30 days)", "usd": 0}, {"name": "Basic-256mb", "usd": 6}]},
+  "mongodb_atlas": {"source": "https://www.mongodb.com/pricing", "plans": [{"name": "M0 Free", "usd": 0}, {"name": "Flex", "usd": 8}]},
+  "upstash_redis": {"source": "https://upstash.com/pricing/redis", "plans": [{"name": "Free", "usd": 0}, {"name": "Pay as you go (small)", "usd": 1}]},
+  "aiven_mysql": {"source": "https://aiven.io/pricing", "plans": [{"name": "Free", "usd": 0}, {"name": "Hobbyist", "usd": 5}]},
+  "railway_db": {"source": "https://docs.railway.com/pricing/plans", "plans": [{"name": "Included in Hobby usage", "usd": 0}]}
+ }
+}
