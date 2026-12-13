@@ -1,0 +1,2 @@
+const r=document.getElementById('root');document.title='Ravi Kumar | Frontend developer';
+r.innerHTML=`<main style="max-width:720px;margin:auto;padding:24px;font:17px/1.6 system-ui"><h1>Ravi Kumar, frontend developer</h1><p>I build fast React apps for startups. My last project grew sign-ups by 30% after a redesign.</p><p><a href="/projects" style="display:inline-block;padding:14px 20px;background:#222;color:#fff">See projects</a></p><p>${'Specific details about the work, users and results that the visitor can check. '.repeat(10)}</p></main>`;
