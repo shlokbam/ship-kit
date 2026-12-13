@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="skills" src="https://img.shields.io/badge/skills-0%20of%203%20released-FF5A1F?style=flat-square&labelColor=0B0B0A">
+  <img alt="skills" src="https://img.shields.io/badge/skills-1%20of%203%20released-FF5A1F?style=flat-square&labelColor=0B0B0A">
   <img alt="Agent Skills format" src="https://img.shields.io/badge/format-Agent%20Skills-F2EFE7?style=flat-square&labelColor=0B0B0A">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-F2EFE7?style=flat-square&labelColor=0B0B0A">
   <a href="https://shlokbam.in"><img alt="shlokbam.in" src="https://img.shields.io/badge/by-shlokbam.in-F2EFE7?style=flat-square&labelColor=0B0B0A"></a>
@@ -27,11 +27,11 @@ Built for people who build fast with AI tools and want to ship something they ca
 
 | # | Skill | Stage | What it does | Status |
 | --- | --- | --- | --- | --- |
-| 01 | **Vibe Code Auditor** | Before shipping | Audits AI-written code for security and secrets, logic and flow, completeness, dependencies, AI-call safety, and the README and docs. Offers safe fixes one at a time. | 🔨 Building |
+| 01 | [**Vibe Code Auditor**](./skills/vibe-code-auditor) | Before shipping | Audits AI-written code across eight areas: security, fake packages, logic and flow, completeness, AI-call safety, dependencies, README and docs, code quality. Gives a verdict and a score, then offers safe fixes one at a time. | ✅ v1.0.0 |
 | 02 | **Ship It** | Going live | Detects your stack, compares hosting platforms with current prices, writes the config files and gives a step-by-step deploy guide. | ⏳ Next |
 | 03 | **Website Auditor** | After launch | Audits the live site from the outside: speed and Core Web Vitals, SEO, accessibility, broken pages, and the story a first-time visitor reads. | ⏳ Next |
 
-Each skill will live in its own folder under [`skills/`](./skills) with a ready-to-upload ZIP in `dist/`.
+Each skill lives in its own folder under [`skills/`](./skills), with a ready-to-upload ZIP in [`dist/`](./dist).
 
 ## ▪ How they fit together
 
@@ -50,11 +50,11 @@ Every skill in the hub follows the same standard:
 - **Asks first:** one short round of questions, only for what it can't work out itself.
 - **Safe by default:** read-only unless you approve a change. It never logs into your accounts, never runs deploy commands for you, and never prints a secret.
 - **Exact where it matters:** checks and numbers come from scripts, not guesses. Prices and platform details are looked up live.
-- **Clear labels:** every finding is 🟢 safe to fix, 🟡 review first, or 🔴 never touch automatically.
+- **Clear labels:** every finding is ranked 🔴 must fix, 🟡 should fix or 🟢 polish, with the file, the line, why it matters and the fix.
 - **Tested:** each skill ships with its own test suite, run on sample projects of different kinds.
 - **Versioned and open:** MIT licensed, with a changelog.
 
-## ▪ Install (once a skill is released)
+## ▪ Install
 
 <details>
 <summary><b>Claude app</b></summary>

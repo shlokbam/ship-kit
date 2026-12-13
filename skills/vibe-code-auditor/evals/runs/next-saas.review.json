@@ -1,0 +1,16 @@
+{
+  "confirm": ["F5", "F6", "F7", "F8", "F9", "F10", "F16", "F18", "F24", "F25", "F27", "F29"],
+  "add": [
+    {"area": "security", "severity": "critical", "file": "app/api/notes/route.ts", "line": 5,
+     "title": "Everyone's notes are returned to everyone",
+     "why": "GET /api/notes selects every row from `notes` with no user filter and no login check, so any visitor sees all users' notes.",
+     "fix": "Get the user from the session and filter: .select(\"*\").eq(\"user_id\", user.id). Turn on Row Level Security in Supabase as a second guard."}
+  ],
+  "flows": [
+    {"name": "Open the app → see my notes", "status": "broken", "note": "shows every user's notes"},
+    {"name": "Delete a note", "status": "broken", "note": "calls /api/notes/:id, which doesn't exist"},
+    {"name": "Sync notes", "status": "broken", "note": "posts to /api/note (typo) and doesn't wait"},
+    {"name": "Ask AI", "status": "partial", "note": "works, but the OpenAI key ships to the browser"}
+  ],
+  "summary": "Not safe to put online yet: the OpenAI key is exposed in the browser, every visitor can read every user's notes, and three of the four main actions call routes that don't exist. Fix those and the remaining items are ordinary cleanup."
+}
