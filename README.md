@@ -79,7 +79,7 @@ Any agent that supports the open [Agent Skills](https://agentskills.io) standard
 
 ## ▪ Also in SHIP THE SKILL.
 
-[**shlokbam/skills**](https://github.com/shlokbam/skills): AI-engineering skills, starting with **Prompt Upgrader** (turns a rough prompt into a structured one) and **Model Comparator** (tests your real prompts on the models you pick).
+[**shlokbam/skills**](https://github.com/shlokbam/skills): standalone skills that each do one job, starting with **Prompt Upgrader** (turns a rough prompt into a structured one). Sets of skills that work together, like Ship Kit, get a repo of their own.
 
 ---
 
